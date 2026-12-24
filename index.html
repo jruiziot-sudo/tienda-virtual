@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="cabecera"><div class="ancho">
-  <div class="barra"><a class="marca" href="index.html">Tienda Virtual</a><a class="boton" id="telegram" target="_blank" rel="noopener" hidden>Unirme en Telegram</a></div>
+  <div class="barra"><a class="marca" href="index.html">Tienda Virtual</a><nav class="filtros" aria-label="Redes"><a class="boton" id="telegram" target="_blank" rel="noopener" hidden>Unirme en Telegram</a><a class="boton" id="tiktok" target="_blank" rel="noopener" hidden>TikTok</a><a class="boton" id="instagram" target="_blank" rel="noopener" hidden>Instagram</a></nav></div>
   <h1>Lo bueno para tu casa y tu cocina</h1>
   <p>Productos de Amazon para familias latinas en Estados Unidos. Elige uno y mira su precio actual. Como afiliado de Amazon, gano dinero con las compras que cumplen los requisitos, sin costo extra para ti.</p>
 </div></header>
@@ -30,7 +30,9 @@ const normal = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCa
 let categoria = "Todas";
 // El aviso solo se ve en tu computadora, nunca en la página publicada.
 $("aviso").hidden = !!CONFIG.tag || !["", "localhost", "127.0.0.1"].includes(location.hostname);
-if (CONFIG.telegram) { $("telegram").href = CONFIG.telegram; $("telegram").hidden = false; }
+for (const red of ["telegram", "tiktok", "instagram"]) {
+  if (CONFIG[red]) { $(red).href = CONFIG[red]; $(red).hidden = false; }
+}
 
 for (const nombre of ["Todas", ...new Set(OFERTAS.map(o => o.categoria))]) {
   const b = document.createElement("button");

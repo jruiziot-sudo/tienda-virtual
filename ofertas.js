@@ -1,7 +1,9 @@
 // ===== 1. TUS DATOS =====
 const CONFIG = {
   tag: "",       // Tu ID de Amazon Afiliados, por ejemplo "minombre-20"
-  telegram: "https://t.me/Ofertasymasall"   // Enlace de tu canal, por ejemplo "https://t.me/micanal"
+  telegram: "https://t.me/Ofertasymasall",
+  tiktok: "https://www.tiktok.com/@ofertasymasall",
+  instagram: ""  // Por ejemplo "https://www.instagram.com/miusuario/"
 };
 
 // ===== 2. TUS OFERTAS =====
