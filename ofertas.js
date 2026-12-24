@@ -14,7 +14,7 @@ const CONFIG = {
 const OFERTAS = [
   { titulo: "Prensa para tortillas Victoria, 8 pulgadas", categoria: "Cocina", icono: "🫓", nota: "De hierro fundido, para tortillas de maíz parejas. Es pesada.", enlace: "https://www.amazon.com/s?k=Victoria+8+inch+cast+iron+tortilla+press" },
   { titulo: "Prensa para tortillas Vivicreate", categoria: "Cocina", icono: "🫓", nota: "Para hacer tortillas en casa. Revisa el tamaño y el material antes de comprar.", enlace: "https://www.amazon.com/dp/B0B5W463ZQ" },
-  { titulo: "Olla eléctrica Instant Pot Duo 7 en 1, 6 cuartos", categoria: "Cocina", icono: "🍲", nota: "Para frijoles, caldos y carnes en menos tiempo.", enlace: "https://www.amazon.com/s?k=Instant+Pot+Duo+7-in-1+6+quart" },
+  { titulo: "Olla eléctrica Instant Pot Duo 7 en 1, 6 cuartos", categoria: "Cocina", icono: "🍲", nota: "Para frijoles, caldos y carnes en menos tiempo.", enlace: "https://www.amazon.com/dp/B00FLYWNYQ" },
   { titulo: "Caldero de aluminio IMUSA, 3.7 cuartos", categoria: "Cocina", icono: "🍚", nota: "Tamaño mediano para arroz y guisos. El aluminio se oscurece con el uso.", enlace: "https://www.amazon.com/s?k=IMUSA+cast+aluminum+caldero+3.7+quart" },
   { titulo: "Molcajete de granito IMUSA, 8 pulgadas", categoria: "Cocina", icono: "🥑", nota: "Para salsas y guacamole. Es de granito, no de piedra volcánica.", enlace: "https://www.amazon.com/s?k=IMUSA+granite+molcajete+8+inch" },
   { titulo: "Cafetera Bialetti Moka Express", categoria: "Café", icono: "☕", nota: "Café fuerte en la estufa. Elige el tamaño según las tazas; no es para inducción.", enlace: "https://www.amazon.com/s?k=Bialetti+Moka+Express" },
