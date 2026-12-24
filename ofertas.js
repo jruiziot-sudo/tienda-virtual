@@ -1,6 +1,6 @@
 // ===== 1. TUS DATOS =====
 const CONFIG = {
-  tag: "",       // Tu ID de Amazon Afiliados, por ejemplo "minombre-20"
+  tag: "ofertasymasal-20", // Tu ID de Amazon Afiliados
   telegram: "https://t.me/Ofertasymasall",
   tiktok: "https://www.tiktok.com/@ofertasymasall",
   instagram: "https://www.instagram.com/ofertasymasall/"
