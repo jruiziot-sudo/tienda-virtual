@@ -12,6 +12,18 @@ const CONFIG = {
 // Para agregar otro, usa generador.html y copia aquí el bloque que te da.
 // No escribas precios: cambian a cada rato y Amazon restringe mostrarlos a mano.
 const OFERTAS = [
+  // Rebajas vistas el 24 de diciembre de 2026. Bórralas cuando pasen.
+  { titulo: "Olla de cocción lenta Crock-Pot, 7 cuartos", categoria: "Ofertas 24 dic", icono: "🍲", nota: "Rebajada el 24 dic. Para frijoles, birria y guisos; la olla interior va al lavavajillas.", enlace: "https://www.amazon.com/s?k=Crock-Pot+7+quart+oval+manual+slow+cooker+SCV700-S-BR" },
+  { titulo: "Freidora de aire Ninja Foodi de 2 canastas", categoria: "Ofertas 24 dic", icono: "🍟", nota: "Rebajada el 24 dic. Cocina dos cosas a la vez, una en cada canasta de 4 cuartos.", enlace: "https://www.amazon.com/s?k=Ninja+Foodi+DualZone+air+fryer+DZ201" },
+  { titulo: "Sartén de hierro Lodge USA Icons, 10.25 pulgadas", categoria: "Ofertas 24 dic", icono: "🍳", nota: "Rebajada el 24 dic. De hierro fundido y ya curada. Edición limitada.", enlace: "https://www.amazon.com/s?k=Lodge+USA+Icons+10.25+inch+cast+iron+skillet" },
+  { titulo: "Sartén antiadherente Rachael Ray Cook + Create", categoria: "Ofertas 24 dic", icono: "🍳", nota: "Rebajada el 24 dic. De 10 pulgadas. No sirve para inducción.", enlace: "https://www.amazon.com/s?k=Rachael+Ray+Cook+Create+10+inch+nonstick+frying+pan" },
+  { titulo: "Cafetera programable Ninja, 12 tazas", categoria: "Ofertas 24 dic", icono: "☕", nota: "Rebajada el 24 dic. Déjala lista en la noche y despierta con café.", enlace: "https://www.amazon.com/s?k=Ninja+12+cup+programmable+coffee+brewer+CE251" },
+  { titulo: "Hervidor eléctrico de vidrio COSORI", categoria: "Ofertas 24 dic", icono: "🫖", nota: "Rebajado el 24 dic. Para té, café y sopas instantáneas.", enlace: "https://www.amazon.com/s?k=COSORI+glass+stainless+steel+electric+kettle" },
+  { titulo: "Batidora KitchenAid Artisan, 5 cuartos", categoria: "Ofertas 24 dic", icono: "🍰", nota: "Rebajada el 24 dic. Para masas y pasteles. Es una compra grande: compara colores.", enlace: "https://www.amazon.com/s?k=KitchenAid+Artisan+5+quart+stand+mixer+KSM150PS" },
+  { titulo: "Termómetro de cocina Taylor TruTemp", categoria: "Ofertas 24 dic", icono: "🌡️", nota: "Rebajado el 24 dic. Para saber si la carne ya está cocida por dentro.", enlace: "https://www.amazon.com/s?k=Taylor+TruTemp+digital+instant+read+thermometer+folding" },
+  { titulo: "Tazón para ensalada S'well, 64 onzas", categoria: "Ofertas 24 dic", icono: "🥗", nota: "Rebajado el 24 dic. De acero, con bandeja y envase para el aderezo.", enlace: "https://www.amazon.com/s?k=S%27well+64+oz+stainless+steel+salad+bowl+kit" },
+  { titulo: "Botella térmica HydroJug Sport, 40 onzas", categoria: "Ofertas 24 dic", icono: "🥤", nota: "Rebajada el 24 dic. De acero, con popote y asa.", enlace: "https://www.amazon.com/s?k=HydroJug+Sport+40+oz+stainless+steel+water+bottle" },
+  // Catálogo fijo
   { titulo: "Prensa para tortillas Victoria, 8 pulgadas", categoria: "Cocina", icono: "🫓", nota: "De hierro fundido, para tortillas de maíz parejas. Es pesada.", enlace: "https://www.amazon.com/s?k=Victoria+8+inch+cast+iron+tortilla+press" },
   { titulo: "Prensa para tortillas Vivicreate", categoria: "Cocina", icono: "🫓", nota: "Para hacer tortillas en casa. Revisa el tamaño y el material antes de comprar.", enlace: "https://www.amazon.com/dp/B0B5W463ZQ" },
   { titulo: "Olla eléctrica Instant Pot Duo 7 en 1, 6 cuartos", categoria: "Cocina", icono: "🍲", nota: "Para frijoles, caldos y carnes en menos tiempo.", enlace: "https://www.amazon.com/dp/B00FLYWNYQ" },
