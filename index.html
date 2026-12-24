@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tienda Virtual: hogar y cocina en Amazon</title>
+<meta name="description" content="Productos de hogar y cocina en Amazon para familias latinas en Estados Unidos.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="cabecera"><div class="ancho">
+  <div class="barra"><a class="marca" href="index.html">Tienda Virtual</a><a class="boton" id="telegram" target="_blank" rel="noopener" hidden>Unirme en Telegram</a></div>
+  <h1>Lo bueno para tu casa y tu cocina</h1>
+  <p>Productos de Amazon para familias latinas en Estados Unidos. Elige uno y mira su precio actual. Como afiliado de Amazon, gano dinero con las compras que cumplen los requisitos, sin costo extra para ti.</p>
+</div></header>
+<main class="ancho">
+  <p class="aviso" id="aviso" hidden>Falta tu ID de afiliado: por ahora estos enlaces no generan comisión. Escríbelo en <b>ofertas.js</b>, en la línea <b>tag</b>.</p>
+  <div class="controles">
+    <input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+    <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
+  </div>
+  <section class="lista" id="lista" aria-label="Ofertas"></section>
+  <p id="vacio" role="status" hidden>No hay productos que coincidan. Prueba con otra palabra o categoría.</p>
+</main>
+<footer class="pie"><div class="ancho">Como afiliado de Amazon, gano dinero con las compras que cumplen los requisitos. Los precios y la disponibilidad los define Amazon y pueden cambiar.</div></footer>
+<script src="ofertas.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const normal = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let categoria = "Todas";
+// El aviso solo se ve en tu computadora, nunca en la página publicada.
+$("aviso").hidden = !!CONFIG.tag || !["", "localhost", "127.0.0.1"].includes(location.hostname);
+if (CONFIG.telegram) { $("telegram").href = CONFIG.telegram; $("telegram").hidden = false; }
+
+for (const nombre of ["Todas", ...new Set(OFERTAS.map(o => o.categoria))]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = nombre;
+  b.setAttribute("aria-pressed", nombre === categoria);
+  b.onclick = () => {
+    categoria = nombre;
+    for (const x of $("filtros").children) x.setAttribute("aria-pressed", x === b);
+    pintar();
+  };
+  $("filtros").append(b);
+}
+
+function crear(tipo, clase, texto) {
+  const e = document.createElement(tipo);
+  if (clase) e.className = clase;
+  e.textContent = texto;
+  return e;
+}
+
+function pintar() {
+  const q = normal($("buscar").value.trim());
+  const visibles = OFERTAS.filter(o => (categoria === "Todas" || o.categoria === categoria) && normal(o.titulo + " " + o.nota).includes(q));
+  $("lista").replaceChildren(...visibles.map(o => {
+    const tarjeta = crear("article", "oferta", "");
+    const icono = crear("div", "icono", o.icono);
+    icono.setAttribute("aria-hidden", "true");
+    tarjeta.append(icono, crear("h2", "", o.titulo), crear("p", "", o.nota));
+    const url = enlaceAfiliado(o.enlace);
+    if (url) {
+      const a = crear("a", "boton", "Ver precio en Amazon");
+      a.href = url; a.target = "_blank"; a.rel = "sponsored noopener";
+      a.setAttribute("aria-label", "Ver precio de " + o.titulo + " en Amazon");
+      tarjeta.append(a);
+    } else tarjeta.append(crear("p", "error", "Enlace de Amazon no válido"));
+    return tarjeta;
+  }));
+  $("vacio").hidden = visibles.length > 0;
+}
+$("buscar").oninput = pintar;
+pintar();
+</script>
+</body>
+</html>
