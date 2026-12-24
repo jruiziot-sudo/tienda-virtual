@@ -3,7 +3,7 @@ const CONFIG = {
   tag: "",       // Tu ID de Amazon Afiliados, por ejemplo "minombre-20"
   telegram: "https://t.me/Ofertasymasall",
   tiktok: "https://www.tiktok.com/@ofertasymasall",
-  instagram: ""  // Por ejemplo "https://www.instagram.com/miusuario/"
+  instagram: "https://www.instagram.com/ofertasymasall/"
 };
 
 // ===== 2. TUS OFERTAS =====
